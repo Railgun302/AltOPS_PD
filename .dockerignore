@@ -1,0 +1,7 @@
+node_modules
+dist
+.env
+aiops.sqlite
+aiops.sqlite-wal
+aiops.sqlite-shm
+*.log

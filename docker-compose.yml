@@ -1,0 +1,21 @@
+services:
+  poller:
+    build: .
+    container_name: pagerduty-aiops-poller
+    restart: unless-stopped
+    env_file:
+      - .env
+    volumes:
+      # Mount the sqlite database so data persists across container recreations
+      - ./data:/usr/src/app/data
+    secrets:
+      - pd_api_key
+    environment:
+      # Tell the app where the mounted DB is located
+      - SQLITE_DB_PATH=/usr/src/app/data/aiops.sqlite
+      # Tell the app to use the Docker Secret
+      - PD_API_KEY_FILE=/run/secrets/pd_api_key
+
+secrets:
+  pd_api_key:
+    file: ./pd_api_key.txt
