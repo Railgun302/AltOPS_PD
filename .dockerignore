@@ -1,7 +1,13 @@
 node_modules
 dist
 .env
+.env.*
+!.env.example
 aiops.sqlite
 aiops.sqlite-wal
 aiops.sqlite-shm
 *.log
+pd_api_key.txt
+__pycache__
+*.pyc
+.git

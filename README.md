@@ -1,6 +1,6 @@
 # PagerDuty AIOps Webhook Handler
 
-This project is a Proof of Concept (PoC) for a PagerDuty AIOps tool. It is a Node.js application that polls PagerDuty incidents and applies automated rules to group or silence them, acting as an intelligent incident management layer. 
+This project is a Proof of Concept (PoC) for a PagerDuty AIOps tool. It is a Python application that polls PagerDuty incidents and applies automated rules to group or silence them, acting as an intelligent incident management layer. 
 
 ## Features
 - **Intelligent Grouping**: Group similar incidents together based on title similarity and custom details (e.g., grouping by node failure cluster IDs).
@@ -9,7 +9,7 @@ This project is a Proof of Concept (PoC) for a PagerDuty AIOps tool. It is a Nod
 - **SQLite Database**: Stores rules and execution logs locally.
 
 ## Prerequisites
-- Node.js (v18+ recommended)
+- Python (v3.10+ recommended)
 - Docker & Docker Compose (optional, for containerized deployment)
 - A PagerDuty API Key
 
@@ -17,7 +17,7 @@ This project is a Proof of Concept (PoC) for a PagerDuty AIOps tool. It is a Nod
 
 1. **Install dependencies**:
    ```bash
-   npm install
+   pip install -r requirements.txt
    ```
 
 2. **Environment Variables**:
@@ -30,16 +30,16 @@ This project is a Proof of Concept (PoC) for a PagerDuty AIOps tool. It is a Nod
 3. **Database Initialization & Seeding**:
    The application uses SQLite (`aiops.sqlite`). You can seed the database with some default global rules:
    ```bash
-   npm run db:seed
+   python -m src.seed
    ```
 
 4. **Run the Poller**:
    ```bash
-   npm run dev:poller
+   python -m src.poller
    ```
-   Or to run the Express server:
+   Or to run the Flask server:
    ```bash
-   npm run dev:server
+   python -m src.server
    ```
 
 ## Docker Deployment (Recommended)

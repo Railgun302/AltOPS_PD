@@ -1,17 +1,20 @@
-FROM node:20-alpine
+FROM python:3.10-slim
 
 # Create app directory
 WORKDIR /usr/src/app
 
 # Install app dependencies
-COPY package*.json ./
-RUN npm ci
+COPY requirements.txt ./
+RUN pip install --no-cache-dir -r requirements.txt
 
-# Copy application source
+# Bundle app source
 COPY . .
 
-# Build TypeScript
-RUN npm run build
+# Expose server port if doing both poller and webhook via docker
+EXPOSE 3000
 
-# Command to run the poller
-CMD [ "npm", "run", "start" ]
+ENV PYTHONPATH=/usr/src/app
+
+# Set default command to run both or just the poller.
+# Here we default to the poller.
+CMD [ "python", "src/poller.py" ]
