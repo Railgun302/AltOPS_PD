@@ -12,9 +12,6 @@ __pycache__/
 pd_api_key.txt
 
 # Database
-aiops.sqlite
-aiops.sqlite-wal
-aiops.sqlite-shm
 data/
 
 # Node (legacy)
